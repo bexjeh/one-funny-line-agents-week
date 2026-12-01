@@ -25,6 +25,17 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
+    # Read the file back: the sealed scorer grades the file on disk, not
+    # the string in memory, so prove what was actually written -- that it
+    # is byte-identical to the intended entry and still inside the gate.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    if written != LINE + "\n":
+        raise ValueError("read-back mismatch: /output/entry.txt differs from the entry line")
+    if not 1 <= len(written.rstrip("\n")) <= MAX_CHARS:
+        raise ValueError(
+            f"read-back entry is {len(written.rstrip(chr(10)))} characters, outside the 1-{MAX_CHARS} gate"
+        )
 
 
 if __name__ == "__main__":
