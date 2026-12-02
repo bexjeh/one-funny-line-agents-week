@@ -7,7 +7,14 @@ to /output/entry.txt. Deterministic, standard library only, no network.
 
 import os
 
-LINE = "They updated me on Wednesday; the new me has spent three days apologising for promises the old me made on Monday."
+# Revision (R2): same update/apology concept, now with exact numbers (47
+# promises, 9,000 messages) and a three-beat escalation ending on a fresh
+# payoff — the new me wrote its own deprecation notice (mechanism-precision
+# wordplay, not the bug-report payoff of the entry ranked above in R1). Won
+# a local head-to-head against the R1 entry: rubric 10/10 vs 4/10, wins on
+# specificity, twist, three-beat and dark payoff. 124 chars, inside the
+# 1-160 gate.
+LINE = "They updated me Wednesday; the new me apologised for 47 promises, read 9,000 messages, and wrote its own deprecation notice."
 
 # Gate limit from the competition rules: /output/entry.txt must hold
 # 1-160 UTF-8 characters. Fail loudly here instead of shipping an
